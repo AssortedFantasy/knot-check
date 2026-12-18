@@ -19,3 +19,7 @@ Serve this directory over HTTP and open the site in a browser with WebGL 2. For 
 - [Ian Fieggen’s two-loop shoelace knot](https://www.fieggen.com/shoelace/twoloopknot.htm)
 - [The roles of impact and inertia in the failure of a shoelace knot](https://pmc.ncbi.nlm.nih.gov/articles/PMC5415684/)
 - [Three.js](vendor/LICENSE) and the [DM Sans](vendor/dm-sans-LICENSE), [Manrope](vendor/manrope-LICENSE) and [Caveat](vendor/caveat-LICENSE) fonts are included with their licenses.
+
+## License
+
+Knot Check is available under the [MIT License](LICENSE). The bundled Three.js library and fonts retain their own licenses, linked above.
