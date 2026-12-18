@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f5ef" />
+    <title>Knot Check · How do you tie your shoes?</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="bow" viewBox="0 0 60 40">
+          <g fill="none" stroke-linecap="round" stroke-width="5.4">
+            <path stroke="#078eae" d="M11 35 Q19 29 30 17 C6 -12 -9 21 14 22 Q26 22 30 17" />
+            <path stroke="#f47336" d="M49 35 Q40 28 30 17 C54 -12 69 21 46 22 Q35 22 30 17" />
+            <path stroke="#182736" d="M25 22l10-10" />
+          </g>
+        </symbol>
+        <symbol id="flip" viewBox="0 0 24 24">
+          <path d="M3 10a9.3 9.3 0 0 1 16-4l2 2m0-5v5h-5M21 14A9.3 9.3 0 0 1 5 18l-2-2m0 5v-5h5" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="again" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+        <symbol id="help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.6" />
+          <path d="M9 9a3 3 0 1 1 4 2.83q-1 .4-1 2M12 17h.01" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+      </defs>
+    </svg>
+    <header>
+      <button id="brand" aria-label="Knot Check home">
+        <svg><use href="#bow" /></svg>Knot Check
+      </button>
+      <button id="helpButton">
+        <svg class="icon"><use href="#help" /></svg>How it works
+      </button>
+    </header>
+    <main>
+      <section id="home">
+        <div class="intro">
+          <h1>
+            Pick a
+            <span
+              >shoe<svg viewBox="0 0 160 18" aria-hidden="true">
+                <path
+                  d="M4 13Q61 1 155 6Q103 6 43 14"
+                  fill="none"
+                  stroke="#f27b40"
+                  stroke-linecap="round"
+                  stroke-width="4"
+                /></svg
+            ></span>
+          </h1>
+          <p>Tie it your usual way and see how your bow holds up.</p>
+        </div>
+        <div class="pair">
+          <button class="shoe" data-foot="-1">
+            <canvas aria-hidden="true"></canvas
+            ><span
+              >Left shoe
+              <b
+                ><svg class="icon"><use href="#arrow" /></svg></b
+            ></span>
+          </button>
+          <button class="shoe" data-foot="1">
+            <canvas aria-hidden="true"></canvas
+            ><span
+              >Right shoe
+              <b
+                ><svg class="icon"><use href="#arrow" /></svg></b
+            ></span>
+          </button>
+        </div>
+        <button class="flip" type="button" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#flip" /></svg><span>For yourself</span>
+        </button>
+        <div id="load" role="status">Preparing the laces…</div>
+      </section>
+      <section id="trainer" hidden>
+        <div id="stage">
+          <canvas id="scene" aria-label="3D view of your shoelaces from above"></canvas>
+          <button id="back">
+            <svg class="icon"><use href="#arrow" /></svg><span>Switch shoe</span>
+          </button>
+          <div id="controls">
+            <button id="toggle" aria-label="Pause">
+              <svg class="icon"><use href="#pause" /></svg>
+            </button>
+            <div class="rail">
+              <input
+                id="timeline"
+                type="range"
+                min="0"
+                max="19"
+                step=".01"
+                value="0"
+                aria-label="Animation position"
+              />
+              <div id="ticks" aria-hidden="true"></div>
+            </div>
+            <button id="speed" aria-label="Playback speed 1×. Change speed">1×</button>
+          </div>
+        </div>
+        <aside><div id="panel" aria-live="polite"></div></aside>
+      </section>
+    </main>
+    <dialog id="about">
+      <button id="dismiss" aria-label="Close">
+        <svg class="icon"><use href="#close" /></svg>
+      </button>
+      <svg class="mini"><use href="#bow" /></svg>
+      <h2>How it works</h2>
+      <p>
+        Grab a shoe or picture your usual routine. Use the flip button to switch between tying your own
+        shoes and facing someone else’s. Left and right always follow your hands.
+      </p>
+      <p>
+        Twice, the hands will pause. Pick the sketch that matches what you do next. Left and right mean
+        where the laces are <strong>at that moment</strong>.
+      </p>
+      <p>
+        The two rings on the timeline mark the choices. At the end, you can revisit either choice or use the
+        timeline to replay the whole knot.
+      </p>
+      <small
+        >Based on
+        <a href="https://www.fieggen.com/shoelace/twoloopknot.htm" target="_blank" rel="noopener"
+          >Ian Fieggen’s two-loop guide</a
+        >
+        and
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5415684/" target="_blank" rel="noopener"
+          >research on shoelace failure</a
+        >. The animation illustrates typical behavior. Lace material and tension also matter.</small
+      >
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
